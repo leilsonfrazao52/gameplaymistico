@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Místico157 | Links Oficiais</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2b004f, #000);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+/* LOGO */
+.avatar {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: url("logo.png") center/cover no-repeat;
+  border: 3px solid #b86cff;
+  box-shadow: 0 0 35px #7f00ff;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 25px #7f00ff; }
+  50% { transform: scale(1.05); box-shadow: 0 0 45px #c77dff; }
+  100% { transform: scale(1); box-shadow: 0 0 25px #7f00ff; }
+}
+
+.logo {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #d18cff;
+  text-shadow: 0 0 30px #7f00ff;
+}
+
+.bio {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin: 15px 0 25px;
+}
+
+/* BOTÕES */
+.link {
+  display: block;
+  margin: 15px 0;
+  padding: 15px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, #7f00ff, #3a006f);
+  box-shadow: 0 0 18px rgba(127,0,255,0.7);
+  transition: 0.3s;
+}
+
+.link:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 0 35px rgba(127,0,255,1);
+}
+
+/* BOTÃO MÚSICA */
+.music-btn {
+  margin-top: 20px;
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: 1px solid #b86cff;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(127,0,255,0.6);
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+  <div class="avatar"></div>
+
+  <div class="logo">@MISTICO157</div>
+
+  <div class="bio">
+    🎮 Conteúdo Gamer • Magia • Gameplay<br>
+    ⚡ Onde o jogo encontra a magia
+  </div>
+
+  <a class="link" href="https://www.youtube.com/@leilsonfrazao4560" target="_blank">
+    🎥 YouTube — Vídeos completos
+  </a>
+
+  <a class="link" href="https://www.tiktok.com/@leilsonfrazao1?is_from_webapp=1&sender_device=pc" target="_blank">
+    🎬 TikTok — Clipes épicos
+  </a>
+
+  <a class="link" href="https://www.instagram.com/mistico2026?igsh=bTVoZHZpNmhnMWN0&utm_source=qr" target="_blank">
+    📸 Instagram — Bastidores
+  </a>
+
+  <a class="link" href="#" target="_blank">
+    🔴 Lives — Em breve
+  </a>
+
+  <button class="music-btn" onclick="toggleMusic()">🎵 Ativar Música</button>
+
+  <div class="footer">© 2026 • Místico157</div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* PARTÍCULAS */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+
+class Particle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2.3;
+    this.speed = Math.random() * 0.6 + 0.3;
+  }
+  update() {
+    this.y -= this.speed;
+    if (this.y < 0) {
+      this.y = canvas.height;
+      this.x = Math.random() * canvas.width;
+    }
+  }
+  draw() {
+    ctx.fillStyle = "rgba(200,130,255,0.9)";
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function init() {
+  particles = [];
+  for (let i = 0; i < 150; i++) particles.push(new Particle());
+}
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+init();
+animate();
+
+/* MÚSICA */
+const music = document.getElementById("bgMusic");
+const btn = document.querySelector(".music-btn");
+let playing = false;
+
+function toggleMusic() {
+  if (!playing) {
+    music.play();
+    btn.textContent = "🔇 Desativar Música";
+  } else {
+    music.pause();
+    btn.textContent = "🎵 Ativar Música";
+  }
+  playing = !playing;
+}
+
+addEventListener("resize", () => {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  init();
+});
+</script>
+
+</body>
+</html>
