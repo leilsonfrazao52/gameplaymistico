@@ -106,6 +106,7 @@ canvas {
   font-size: 0.7rem;
   opacity: 0.6;
 }
+
 </style>
 </head>
 
@@ -135,7 +136,7 @@ canvas {
     📸 Instagram — Bastidores
   </a>
 
-  <a class="link" href="Estou ao vivo na Twitch - Me assista em https://twitch.tv/mistico_157" target="_blank">
+  <a class="link" href="https://twitch.tv/mistico_157" target="_blank">
     🔴 Lives — Em breve
   </a>
 
@@ -184,11 +185,13 @@ function init() {
   particles = [];
   for (let i = 0; i < 150; i++) particles.push(new Particle());
 }
+
 function animate() {
   ctx.clearRect(0,0,canvas.width,canvas.height);
   particles.forEach(p => { p.update(); p.draw(); });
   requestAnimationFrame(animate);
 }
+
 init();
 animate();
 
